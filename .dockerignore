@@ -1,0 +1,10 @@
+.git
+bin
+coverage
+coverage.*
+*.cover
+*.out
+*.prof
+.env
+.env.*
+node_modules

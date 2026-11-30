@@ -38,6 +38,16 @@ Useful development commands:
 | `mise run build` | Build `bin/eudi-conformance-evidence` |
 | `mise run coverage` | Enforce the configured coverage threshold |
 
+## Deploy on Coolify
+
+Coolify can deploy the browser UI using the tracked Compose definition.
+
+1. Create an application from this repository and select the **Docker Compose** build strategy.
+2. Set the base directory to the repository root and the Compose location to `docker-compose.yml`.
+3. Add a domain for the `web` service, targeting internal port `8080`.
+
+Coolify uses `GET /healthz` for the container health check. No application environment variables or persistent volumes are required.
+
 ## Quick GUI guide
 
 ### Home page
