@@ -89,8 +89,8 @@ func TestIndexAndStaticAssets(t *testing.T) {
 		!strings.Contains(index.Body.String(), `src="/static/credimi_logo-transp_white.svg" alt="Credimi"`) {
 		t.Fatal("index did not contain both Credimi Extras banner strips")
 	}
-	if !strings.Contains(index.Body.String(), `<div class="footer-sub-bar">Proudly developed by ForkBomb BV</div>`) {
-		t.Fatal("index footer did not contain the ForkBomb sub-bar")
+	if !strings.Contains(index.Body.String(), `<div class="footer-sub-bar">Proudly developed by <a href="https://forkbomb.solutions/" target="_blank" rel="noopener">ForkBomb BV</a></div>`) {
+		t.Fatal("index footer did not contain the linked ForkBomb sub-bar")
 	}
 	if !strings.Contains(index.Body.String(), `href="/docs"`) {
 		t.Fatal("index did not contain the API documentation link")
@@ -220,10 +220,11 @@ func TestExtractCredentialOffer(t *testing.T) {
 		t.Fatalf("metadata result order was not issuer, authorization server, resolution details: %s", body)
 	}
 	if strings.Count(body, `aria-label="Copy to clipboard"`) != 3 ||
-		!strings.Contains(body, `<textarea id="issuer-metadata-output" readonly`) ||
-		!strings.Contains(body, `<textarea id="authorization-server-output" readonly`) ||
-		!strings.Contains(body, `<textarea id="issuer-resolution-details-output" readonly`) {
-		t.Fatal("issuer extraction did not contain icon-only copy controls and text-area output")
+		!strings.Contains(body, `id="issuer-metadata-output" tabindex="0"`) ||
+		!strings.Contains(body, `id="authorization-server-output" tabindex="0"`) ||
+		!strings.Contains(body, `id="issuer-resolution-details-output" tabindex="0"`) ||
+		strings.Count(body, `<pre class="shiki catppuccin-frappe p-4 w-full min-h-0 grow h-full overflow-auto code-display-scroller scrollbar-on-dark text-sm transition-all max-h-[350px]"`) != 3 {
+		t.Fatal("issuer extraction did not contain icon-only copy controls and Credimi code output")
 	}
 	assertResultContains(t, response, "authorization_endpoint")
 }

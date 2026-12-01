@@ -3,36 +3,28 @@ html { background: var(--brand-primary); }
 body { min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; }
 
-/* The topbar identity (32px mark + project title, DESIGN.md §8) comes from brand/style.css;
-   the app adds a focus ring and keeps the title on one line. */
+/* The topbar identity (32px mark + project title, DESIGN.md §8) and its two-row layout
+   at 480px come from brand/style.css; the app adds a focus ring and truncates the
+   title so the bar keeps its fixed height. */
 .topbar-brand { min-width: 0; border-radius: var(--radius); }
 .topbar-brand:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-.topbar-project-title { white-space: nowrap; }
-.topbar-nav { flex-wrap: wrap; justify-content: flex-end; }
+.topbar-project-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topbar-nav { flex-shrink: 0; }
 
 /* Extractor forms sit directly on the section wash (DESIGN.md §8), one per tab. */
 .extractor-form { display: grid; align-content: start; gap: var(--space-5); }
 .extractor-form > .btn { justify-self: start; }
 .extractor-hint { color: var(--fg-muted); }
 
-/* Extracted values: a subsection heading over a fixed, read-only code area with an
-   icon-only copy control (DESIGN.md §11 copy button) in its top-right corner. */
+/* Extracted values: a subsection heading over the Credimi JSON output (DESIGN.md §6 JSON
+   and code output) with an icon-only copy control (DESIGN.md §11 copy button) in its
+   top-right corner. */
 .metadata-result-grid { display: grid; gap: var(--space-8); }
 .result-output-section { display: grid; gap: var(--space-3); }
-.result-output { position: relative; }
-.result-output textarea {
-  display: block;
-  width: 100%;
-  height: 280px;
-  padding: var(--space-4) var(--space-10) var(--space-4) var(--space-4);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  background: var(--bg);
-  color: var(--fg);
-  font: 400 var(--fs-sm)/1.5 var(--font-mono);
-  resize: none;
-}
-.result-output textarea:focus { outline: 2px solid var(--ring); outline-offset: 2px; }
+.result-output { position: relative; display: flex; flex-direction: column; }
+/* On the Catppuccin Frappé surface the copy control takes the code foreground. */
+.result-output .btn-copy { color: var(--code-frappe-fg); }
+.result-output .btn-copy:hover { background: rgba(255, 255, 255, 0.1); color: var(--code-frappe-fg); }
 .result-copy-button {
   position: absolute;
   top: var(--space-2);
@@ -43,7 +35,7 @@ main { flex: 1; }
   padding: 0;
 }
 .result-copy-button svg { width: var(--space-4); height: var(--space-4); fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
-.result-copy-button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.result-copy-button:focus-visible { outline: 2px solid var(--code-frappe-fg); outline-offset: -2px; }
 /* The hover label is a small popover: white, --border-strong, --shadow, 200ms with an
    8px rise (DESIGN.md §10, §11 Popovers). */
 .result-copy-button::after {
@@ -88,14 +80,10 @@ main { flex: 1; }
   .result-copy-button::after { transition: none; }
 }
 
-@media (max-width: 768px) {
-  .topbar { height: auto; }
-  .topbar-inner { min-height: var(--topbar-height); flex-wrap: wrap; padding-top: var(--space-2); padding-bottom: var(--space-2); }
-  .footer-logo { width: var(--space-10); height: var(--space-10); }
-}
+/* The ForkBomb attribution (DESIGN.md §8 Footer): only the company name is a link. */
+.footer-sub-bar a { color: inherit; text-decoration: underline; }
+.footer-sub-bar a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: var(--radius-xs); }
 
-@media (max-width: 480px) {
-  .topbar-project-title { display: none; }
-  .topbar-nav { width: 100%; justify-content: space-between; }
-  .topbar-nav a { padding: var(--space-1); }
+@media (max-width: 768px) {
+  .footer-logo { width: var(--space-10); height: var(--space-10); }
 }

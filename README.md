@@ -8,7 +8,7 @@ EUDI Conformance Evidence extracts durable protocol context from credential offe
 
 This is a reusable Go module with CLI and embedded web adapters. It requires Go 1.26.9, as pinned in `mise.toml`. It resolves credential offers, issuer and authorization-server metadata, presentation requests, and JWT/JWS payloads while using bounded HTTP access for the web interface.
 
-The web interface follows [DESIGN.md](DESIGN.md), the Credimi Extras design specification vendored from [`ForkbombEu/credimi-extras-template`](https://github.com/ForkbombEu/credimi-extras-template). Its canonical assets live in `brand/`, with byte-identical embedded copies under `cmd/webui/static/`; [SPECS.md](SPECS.md) records their locations and hashes. Every page, including the API documentation, carries the same banner, topbar, hero band and footer.
+The web interface follows [DESIGN.md](DESIGN.md), the Credimi Extras design specification vendored from [`ForkbombEu/credimi-extras-template`](https://github.com/ForkbombEu/credimi-extras-template). Its canonical assets live in `brand/`, with byte-identical embedded copies under `cmd/webui/static/`; [SPECS.md](SPECS.md) records their locations and hashes. Every page, including the API documentation, carries the same banner, topbar, hero band and footer. JSON results use the shared Credimi code-output class contract (`shiki catppuccin-frappe … code-display-scroller`) on the Catppuccin Frappé surface.
 
 As a library, `credoffer.ResolveDeeplink` and `presentation.ResolveDeeplink` resolve a credential or verification deeplink the caller already holds; the library never contacts Credimi. Only the CLI and web UI fetch deeplinks from a Credimi instance (`cmd/internal/credimi`), because they run outside Credimi and receive record IDs or Credimi URLs.
 
@@ -52,11 +52,11 @@ Coolify uses `GET /healthz` for the container health check. No application envir
 
 ### Home page
 
-The indigo hero names the tool. Below it, **Choose an extractor** offers two tabs, **Issuer** and **Verifier**; use the mouse or the arrow keys to switch.
+The indigo hero names the tool and says what it does: **Extract metadata** jumps to the extractors and **Read the API docs** opens `/docs`. On the right, three cards show the flow from offer or request, through metadata resolution, to JSON evidence; the strip below lists inputs, standards, outputs and interfaces. Below the hero, **Choose an extractor** offers two tabs, **Issuer** and **Verifier**; use the mouse or the arrow keys to switch.
 
 ### Issuer tab
 
-Paste an OpenID credential offer or a Credimi credential URL, then select **Extract metadata**. The page shows the credential issuer metadata, the authorization server metadata and the resolution details, each in its own read-only box.
+Paste an OpenID credential offer or a Credimi credential URL, then select **Extract metadata**. The page shows the credential issuer metadata, the authorization server metadata and the resolution details, each in its own dark, scrollable code box.
 
 ### Verifier tab
 
@@ -64,7 +64,7 @@ Paste a presentation request or a Credimi verification URL, then select **Extrac
 
 ### Copying and errors
 
-Each result box has a copy icon in its top-right corner; hovering it shows "Copy to clipboard". A failed extraction opens an alert in the bottom-right corner that explains the failure; **Dismiss** closes it.
+Each result box has a copy icon in its top-right corner; hovering it shows "Copy to clipboard". Result boxes are keyboard-focusable so they can be scrolled with the arrow keys. A failed extraction opens an alert in the bottom-right corner that explains the failure; **Dismiss** closes it.
 
 ## CLI Examples
 

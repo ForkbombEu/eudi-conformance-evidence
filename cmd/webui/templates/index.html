@@ -8,14 +8,52 @@
 {{template "chrome-top" .}}
   <main>
     <section class="hero-band" aria-labelledby="page-title">
-      <div class="hero-inner">
-        <header class="section-intro">
-          <div class="section-intro-heading"><h1 class="section-intro-title" id="page-title">EUDI issuer/verifier metadata extractor</h1></div>
-          <div class="section-intro-description"><p>Extract issuer, authorization-server, and verifier metadata from credential offers and presentation requests.</p></div>
-        </header>
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <header class="section-intro">
+              <div class="section-intro-heading"><h1 class="section-intro-title" id="page-title">EUDI issuer/verifier metadata extractor</h1></div>
+              <div class="section-intro-description"><p>Extract issuer, authorization-server, and verifier metadata from credential offers and presentation requests.</p></div>
+            </header>
+            <div class="action-row">
+              <a class="btn btn-lg btn-on-primary" href="#extractors">Extract metadata</a>
+              <a class="btn btn-lg btn-outline-on-primary" href="/docs">Read the API docs</a>
+            </div>
+            <p class="hero-meta">Open source · Apache-2.0</p>
+          </div>
+          <ol class="hero-flow" aria-label="How it works">
+            <li>
+              <span class="hero-flow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m11 6 1.5-1.5a5 5 0 018.415 3.51A5 5 0 0119.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 01-8.415-3.51A5 5 0 014.5 12.5L6 11"/><path d="m9 15 6-6"/></svg></span>
+              <div>
+                <p class="hero-flow-title">Offer or request</p>
+                <p class="hero-flow-detail">OpenID4VCI offer · OpenID4VP request · Credimi URL</p>
+              </div>
+            </li>
+            <li>
+              <span class="hero-flow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg></span>
+              <div>
+                <p class="hero-flow-title">Metadata resolution</p>
+                <p class="hero-flow-detail">.well-known · request_uri · JWT</p>
+              </div>
+            </li>
+            <li>
+              <span class="hero-flow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1"/><path d="M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1"/></svg></span>
+              <div>
+                <p class="hero-flow-title">JSON evidence</p>
+                <p class="hero-flow-detail">Issuer metadata · AS metadata · DCQL</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <dl class="hero-facts">
+          <div><dt>Inputs</dt><dd>Credential offers, presentation requests, Credimi Hub URLs</dd></div>
+          <div><dt>Standards</dt><dd>OpenID4VCI · OpenID4VP</dd></div>
+          <div><dt>Outputs</dt><dd>Issuer metadata, authorization-server metadata, DCQL queries</dd></div>
+          <div><dt>Interfaces</dt><dd>Browser UI · CLI · Go library</dd></div>
+        </dl>
       </div>
     </section>
-    <section class="page-section" aria-labelledby="extractors-title">
+    <section class="page-section" id="extractors" aria-labelledby="extractors-title">
       <div class="container">
         <header class="section-intro">
           <div class="section-intro-heading"><h2 class="section-intro-title" id="extractors-title">Choose an extractor</h2><span class="count-chip">2</span></div>
@@ -35,16 +73,16 @@
               <div class="metadata-result-grid">
                 <section class="result-output-section">
                   <h3 class="subsection-heading">Credential issuer metadata</h3>
-                  <div class="result-output">{{template "copy-button" "issuer-metadata-output"}}<textarea id="issuer-metadata-output" readonly aria-label="Credential issuer metadata">{{.IssuerMetadataOutput}}</textarea></div>
+                  <div class="result-output">{{template "copy-button" "issuer-metadata-output"}}<pre class="shiki catppuccin-frappe p-4 w-full min-h-0 grow h-full overflow-auto code-display-scroller scrollbar-on-dark text-sm transition-all max-h-[350px]" id="issuer-metadata-output" tabindex="0" aria-label="Credential issuer metadata"><code>{{.IssuerMetadataOutput}}</code></pre></div>
                 </section>
                 <section class="result-output-section">
                   <h3 class="subsection-heading">Authorization server metadata</h3>
-                  <div class="result-output">{{template "copy-button" "authorization-server-output"}}<textarea id="authorization-server-output" readonly aria-label="Authorization server metadata">{{.AuthorizationServerOutput}}</textarea></div>
+                  <div class="result-output">{{template "copy-button" "authorization-server-output"}}<pre class="shiki catppuccin-frappe p-4 w-full min-h-0 grow h-full overflow-auto code-display-scroller scrollbar-on-dark text-sm transition-all max-h-[350px]" id="authorization-server-output" tabindex="0" aria-label="Authorization server metadata"><code>{{.AuthorizationServerOutput}}</code></pre></div>
                 </section>
                 {{if .Details}}
                   <section class="result-output-section">
                     <h3 class="subsection-heading">Resolution details</h3>
-                    <div class="result-output">{{template "copy-button" "issuer-resolution-details-output"}}<textarea id="issuer-resolution-details-output" readonly aria-label="Resolution details">{{.Details}}</textarea></div>
+                    <div class="result-output">{{template "copy-button" "issuer-resolution-details-output"}}<pre class="shiki catppuccin-frappe p-4 w-full min-h-0 grow h-full overflow-auto code-display-scroller scrollbar-on-dark text-sm transition-all max-h-[350px]" id="issuer-resolution-details-output" tabindex="0" aria-label="Resolution details"><code>{{.Details}}</code></pre></div>
                   </section>
                 {{end}}
               </div>
@@ -61,12 +99,12 @@
               <div class="metadata-result-grid">
                 <section class="result-output-section">
                   <h3 class="subsection-heading">DCQL</h3>
-                  <div class="result-output">{{template "copy-button" "presentation-output"}}<textarea id="presentation-output" readonly aria-label="DCQL">{{.Output}}</textarea></div>
+                  <div class="result-output">{{template "copy-button" "presentation-output"}}<pre class="shiki catppuccin-frappe p-4 w-full min-h-0 grow h-full overflow-auto code-display-scroller scrollbar-on-dark text-sm transition-all max-h-[350px]" id="presentation-output" tabindex="0" aria-label="DCQL"><code>{{.Output}}</code></pre></div>
                 </section>
                 {{if .Details}}
                   <section class="result-output-section">
                     <h3 class="subsection-heading">Resolution details</h3>
-                    <div class="result-output">{{template "copy-button" "presentation-resolution-details-output"}}<textarea id="presentation-resolution-details-output" readonly aria-label="Resolution details">{{.Details}}</textarea></div>
+                    <div class="result-output">{{template "copy-button" "presentation-resolution-details-output"}}<pre class="shiki catppuccin-frappe p-4 w-full min-h-0 grow h-full overflow-auto code-display-scroller scrollbar-on-dark text-sm transition-all max-h-[350px]" id="presentation-resolution-details-output" tabindex="0" aria-label="Resolution details"><code>{{.Details}}</code></pre></div>
                   </section>
                 {{end}}
               </div>
