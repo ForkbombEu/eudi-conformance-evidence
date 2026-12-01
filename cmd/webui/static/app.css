@@ -1,5 +1,6 @@
-/* Application-specific layouts that are absent from the Credimi foundation (brand/style.css). */
-html { background: var(--brand-primary); }
+/* Application-specific layouts that are absent from the Credimi foundation (brand/style.css).
+   The page canvas keeps the body's lavender wash, so the page scrollbar's transparent
+   track shows lavender rather than indigo (DESIGN.md §11 Scrollbars). */
 body { min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; }
 
@@ -11,17 +12,19 @@ main { flex: 1; }
 .topbar-project-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .topbar-nav { flex-shrink: 0; }
 
-/* Extractor forms sit directly on the section wash (DESIGN.md §8), one per tab. */
-.extractor-form { display: grid; align-content: start; gap: var(--space-5); }
+/* Extractor forms sit directly on the section wash (DESIGN.md §8), one per tab. Their
+   single column is capped at the section width so a long output line scrolls inside its
+   code box instead of widening the page. */
+.extractor-form { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-5); }
 .extractor-form > .btn { justify-self: start; }
 .extractor-hint { color: var(--fg-muted); }
 
 /* Extracted values: a subsection heading over the Credimi JSON output (DESIGN.md §6 JSON
    and code output) with an icon-only copy control (DESIGN.md §11 copy button) in its
    top-right corner. */
-.metadata-result-grid { display: grid; gap: var(--space-8); }
-.result-output-section { display: grid; gap: var(--space-3); }
-.result-output { position: relative; display: flex; flex-direction: column; }
+.metadata-result-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+.result-output-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.result-output { position: relative; display: flex; flex-direction: column; min-width: 0; max-width: 100%; }
 /* On the Catppuccin Frappé surface the copy control takes the code foreground. */
 .result-output .btn-copy { color: var(--code-frappe-fg); }
 .result-output .btn-copy:hover { background: rgba(255, 255, 255, 0.1); color: var(--code-frappe-fg); }
