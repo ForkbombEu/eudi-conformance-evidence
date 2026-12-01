@@ -73,16 +73,16 @@
               <div class="metadata-result-grid">
                 <section class="result-output-section">
                   <h3 class="subsection-heading">Credential issuer metadata</h3>
-                  <div class="result-output">{{template "copy-button" "issuer-metadata-output"}}<pre class="shiki catppuccin-frappe p-4 w-full min-h-0 grow h-full overflow-auto code-display-scroller scrollbar-on-dark text-sm transition-all max-h-[350px]" id="issuer-metadata-output" tabindex="0" aria-label="Credential issuer metadata"><code>{{.IssuerMetadataOutput}}</code></pre></div>
+                  <div class="result-output">{{template "copy-button" "issuer-metadata-output"}}<pre class="shiki catppuccin-frappe p-4 w-full min-h-0 grow h-full overflow-auto code-display-scroller scrollbar-on-dark text-sm transition-all max-h-[350px]" id="issuer-metadata-output" tabindex="0" aria-label="Credential issuer metadata"><code>{{highlightJSON .IssuerMetadataOutput}}</code></pre></div>
                 </section>
                 <section class="result-output-section">
                   <h3 class="subsection-heading">Authorization server metadata</h3>
-                  <div class="result-output">{{template "copy-button" "authorization-server-output"}}<pre class="shiki catppuccin-frappe p-4 w-full min-h-0 grow h-full overflow-auto code-display-scroller scrollbar-on-dark text-sm transition-all max-h-[350px]" id="authorization-server-output" tabindex="0" aria-label="Authorization server metadata"><code>{{.AuthorizationServerOutput}}</code></pre></div>
+                  <div class="result-output">{{template "copy-button" "authorization-server-output"}}<pre class="shiki catppuccin-frappe p-4 w-full min-h-0 grow h-full overflow-auto code-display-scroller scrollbar-on-dark text-sm transition-all max-h-[350px]" id="authorization-server-output" tabindex="0" aria-label="Authorization server metadata"><code>{{highlightJSON .AuthorizationServerOutput}}</code></pre></div>
                 </section>
                 {{if .Details}}
                   <section class="result-output-section">
                     <h3 class="subsection-heading">Resolution details</h3>
-                    <div class="result-output">{{template "copy-button" "issuer-resolution-details-output"}}<pre class="shiki catppuccin-frappe p-4 w-full min-h-0 grow h-full overflow-auto code-display-scroller scrollbar-on-dark text-sm transition-all max-h-[350px]" id="issuer-resolution-details-output" tabindex="0" aria-label="Resolution details"><code>{{.Details}}</code></pre></div>
+                    <div class="result-output">{{template "copy-button" "issuer-resolution-details-output"}}<pre class="shiki catppuccin-frappe p-4 w-full min-h-0 grow h-full overflow-auto code-display-scroller scrollbar-on-dark text-sm transition-all max-h-[350px]" id="issuer-resolution-details-output" tabindex="0" aria-label="Resolution details"><code>{{highlightJSON .Details}}</code></pre></div>
                   </section>
                 {{end}}
               </div>
@@ -99,12 +99,12 @@
               <div class="metadata-result-grid">
                 <section class="result-output-section">
                   <h3 class="subsection-heading">DCQL</h3>
-                  <div class="result-output">{{template "copy-button" "presentation-output"}}<pre class="shiki catppuccin-frappe p-4 w-full min-h-0 grow h-full overflow-auto code-display-scroller scrollbar-on-dark text-sm transition-all max-h-[350px]" id="presentation-output" tabindex="0" aria-label="DCQL"><code>{{.Output}}</code></pre></div>
+                  <div class="result-output">{{template "copy-button" "presentation-output"}}<pre class="shiki catppuccin-frappe p-4 w-full min-h-0 grow h-full overflow-auto code-display-scroller scrollbar-on-dark text-sm transition-all max-h-[350px]" id="presentation-output" tabindex="0" aria-label="DCQL"><code>{{highlightJSON .Output}}</code></pre></div>
                 </section>
                 {{if .Details}}
                   <section class="result-output-section">
                     <h3 class="subsection-heading">Resolution details</h3>
-                    <div class="result-output">{{template "copy-button" "presentation-resolution-details-output"}}<pre class="shiki catppuccin-frappe p-4 w-full min-h-0 grow h-full overflow-auto code-display-scroller scrollbar-on-dark text-sm transition-all max-h-[350px]" id="presentation-resolution-details-output" tabindex="0" aria-label="Resolution details"><code>{{.Details}}</code></pre></div>
+                    <div class="result-output">{{template "copy-button" "presentation-resolution-details-output"}}<pre class="shiki catppuccin-frappe p-4 w-full min-h-0 grow h-full overflow-auto code-display-scroller scrollbar-on-dark text-sm transition-all max-h-[350px]" id="presentation-resolution-details-output" tabindex="0" aria-label="Resolution details"><code>{{highlightJSON .Details}}</code></pre></div>
                   </section>
                 {{end}}
               </div>

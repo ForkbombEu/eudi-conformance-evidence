@@ -76,7 +76,7 @@ func Run(args []string) error {
 
 // NewHandler returns the complete web application handler.
 func NewHandler(client *http.Client) http.Handler {
-	tmpl := template.Must(template.ParseFS(assets, "templates/*.html"))
+	tmpl := template.Must(template.New("webui").Funcs(template.FuncMap{"highlightJSON": highlightJSON}).ParseFS(assets, "templates/*.html"))
 	s := &server{client: client, templates: tmpl}
 
 	mux := http.NewServeMux()

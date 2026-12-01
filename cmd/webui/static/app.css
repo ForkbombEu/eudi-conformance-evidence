@@ -25,6 +25,20 @@ main { flex: 1; }
 /* On the Catppuccin Frappé surface the copy control takes the code foreground. */
 .result-output .btn-copy { color: var(--code-frappe-fg); }
 .result-output .btn-copy:hover { background: rgba(255, 255, 255, 0.1); color: var(--code-frappe-fg); }
+/* JSON token colours: the Catppuccin Frappé palette the catppuccin-frappe Shiki theme
+   gives JSON. brand/style.css declares only the surface and foreground. */
+.code-display-scroller {
+  --code-frappe-overlay2: #949CBB;
+  --code-frappe-blue: #8CAAEE;
+  --code-frappe-green: #A6D189;
+  --code-frappe-peach: #EF9F76;
+  --code-frappe-pink: #F4B8E4;
+}
+.code-display-scroller .json-punctuation { color: var(--code-frappe-overlay2); }
+.code-display-scroller .json-key { color: var(--code-frappe-blue); }
+.code-display-scroller .json-string { color: var(--code-frappe-green); }
+.code-display-scroller .json-literal { color: var(--code-frappe-peach); }
+.code-display-scroller .json-escape { color: var(--code-frappe-pink); }
 .result-copy-button {
   position: absolute;
   top: var(--space-2);
